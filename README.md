@@ -34,6 +34,7 @@ Celestia's Setting Screen 是一个**客户端前置库**，本身不添加物�
 - 检测到 Sodium 时自动提供“高级图形选项”页：原版视频三分类、Sodium 各设置页、IRIS 光影包界面，以及其他基于 Sodium 的模组页面。
 - Sodium 内容以普通按钮和滑条重新渲染，不内嵌 Sodium 的控件树；Sodium 只通过反射读取。
 - 可选的 Mod Menu 与 NeoForge 模组列表入口。
+- Fabric 上未安装 Mod Menu 时，侧边栏会出现“模组”入口：列出已安装模组的图标、版本和简介，并提供打开 `mods/` 与 `config/` 文件夹的按钮；检测到 Mod Menu 后自动关闭，避免冲突。
 
 ## 安装
 

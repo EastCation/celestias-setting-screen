@@ -7,5 +7,6 @@ public final class CelestiaSettingScreenFabricClient implements ClientModInitial
     @Override
     public void onInitializeClient() {
         CelestiaSettingScreen.initClient();
+        FabricModList.registerIfModMenuMissing();
     }
 }
