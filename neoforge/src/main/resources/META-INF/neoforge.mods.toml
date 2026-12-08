@@ -24,7 +24,7 @@ side = "BOTH"
 [[dependencies.celestias_setting_screen]]
 modId = "minecraft"
 type = "required"
-versionRange = "[26.3,)"
+versionRange = "[26.4,)"
 ordering = "NONE"
 side = "BOTH"
 

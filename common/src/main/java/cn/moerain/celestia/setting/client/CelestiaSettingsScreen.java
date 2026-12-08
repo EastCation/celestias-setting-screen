@@ -362,8 +362,8 @@ public final class CelestiaSettingsScreen extends Screen implements SettingsHost
     // ------------------------------------------------------------------
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
         graphics.fill(6, PANEL_TOP, sidebarWidth + 4, height - 8, 0x66101820);
         graphics.fill(sidebarWidth + 12, PANEL_TOP, width - 6, height - 8, 0x44101820);
         graphics.fill(6, HEADER_BOTTOM, width - 6, HEADER_BOTTOM + 1, 0xAA8B98AA);
@@ -371,7 +371,7 @@ public final class CelestiaSettingsScreen extends Screen implements SettingsHost
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         Component title = Component.translatable("screen.celestias_setting_screen.title");
         Component subtitle = Component.translatable("screen.celestias_setting_screen.subtitle");
         int titleWidth = font.width(title);
@@ -395,7 +395,7 @@ public final class CelestiaSettingsScreen extends Screen implements SettingsHost
         graphics.text(font, Component.translatable("screen.celestias_setting_screen.version",
                         Platform.getMod(CelestiaSettingScreen.MOD_ID).getVersion()),
                 12, height - 44, 0xFF8B98AA, false);
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 
     @Override
