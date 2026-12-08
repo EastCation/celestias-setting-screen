@@ -1,8 +1,30 @@
 # Celestia's Setting Screen
 
-面向 Minecraft **26.3** 的可复用设置界面，同时支持 **Fabric** 与 **NeoForge**。
+<p align="center">
+  <img src="common/src/main/resources/assets/celestias_setting_screen/icon.png" width="128" alt="Celestia's Setting Screen logo">
+</p>
 
-它把原版 `OptionsScreen` 换成一个带侧边栏的界面，并提供一套小型注册 API，让其他模组把自己的设置页注册进来。原版设置子页面（视频、声音、控制、语言……）会被放进同一套外壳里，也可以一键切回原版外观。
+<p align="center">
+  面向 Minecraft <b>26.4</b> 的设置界面前置库，同时支持 <b>Fabric</b> 与 <b>NeoForge</b>。
+</p>
+
+## 模组定位：前置库（Library）
+
+Celestia's Setting Screen 是一个**客户端前置库**，本身不添加物品、方块或玩法内容。它提供：
+
+- 一套可复用的侧边栏设置界面外壳；
+- 一个小型 `SettingsRegistry` 注册 API，让其他模组把自己的设置页接入同一套界面；
+- 对原版 `OptionsScreen` 的接管，以及原版子页面（视频、声音、控制、语言……）的可选重绘；
+- 检测到 Sodium / Iris 时自动生成的“高级图形选项”分类。
+
+单独安装时，它会替换原版 Options 屏幕；作为前置安装时，所有依赖它的模组共用这套界面。Mod Menu 中会显示 **Library** 标记。
+
+## 版本
+
+| Minecraft | 模组版本 | 分支 |
+| --- | --- | --- |
+| 26.4 | 0.1.1 | `26.4` |
+| 26.3 | 0.1.0 | `master` |
 
 ## 功能
 
@@ -15,9 +37,27 @@
 
 ## 安装
 
-1. 安装对应加载器的 Minecraft 26.3、Architectury API。
-2. Fabric 还需要 Fabric API。
-3. 把 `CelestiasSettingScreen-fabric-0.1.0.jar` 或 `CelestiasSettingScreen-neoforge-0.1.0.jar` 放进 `mods/`。
+1. 安装 Minecraft 26.4 与对应加载器：Fabric Loader 0.20.1+ 或 NeoForge 26.4.0.0-beta+。
+2. 安装 **Architectury API 22.1.7+**；Fabric 还需要 **Fabric API 0.169.2+26.4**。
+3. 把 `CelestiasSettingScreen-fabric-0.1.1.jar` 或 `CelestiasSettingScreen-neoforge-0.1.1.jar` 放进 `mods/`。
+
+依赖本库的模组会自动要求对应版本；不需要额外配置。
+
+## 作为前置依赖
+
+其他项目在编译期引用本库时，先执行 `gradle publishToMavenLocal`，然后依赖：
+
+```groovy
+compileOnly "cn.moerain:CelestiasSettingScreen-common:0.1.1"
+```
+
+运行时在 `fabric.mod.json` / `neoforge.mods.toml` 中声明：
+
+```json
+"depends": {
+  "celestias_setting_screen": ">=0.1.1"
+}
+```
 
 ## 给模组开发者
 
@@ -46,8 +86,6 @@ gradle build
 ```
 
 产物位于 `fabric/build/libs/` 与 `neoforge/build/libs/`。
-
-其他项目如果要在编译期依赖本模组，可先执行 `gradle publishToMavenLocal`，再依赖 `cn.moerain:CelestiasSettingScreen-common:0.1.0`。
 
 ## 链接
 

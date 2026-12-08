@@ -8,10 +8,13 @@ modId = "celestias_setting_screen"
 version = "${version}"
 displayName = "Celestia's Setting Screen"
 authors = "Celestia"
+logoFile = "assets/celestias_setting_screen/icon.png"
 description = '''
-A reusable sidebar settings screen for Minecraft mods. It replaces the vanilla
-options screen, restyles vanilla sub-screens with an optional toggle, and can
-surface Sodium, Iris and other Sodium-based configuration pages natively.
+A client-side settings library. It replaces the vanilla options screen with a
+reusable sidebar and exposes a small API that lets other mods register their own
+settings pages. Installed on its own it restyles the vanilla options screen; as a
+dependency it gives every mod the same settings shell. Optional Sodium and Iris
+pages are surfaced when those mods are present.
 '''
 
 [[dependencies.celestias_setting_screen]]
