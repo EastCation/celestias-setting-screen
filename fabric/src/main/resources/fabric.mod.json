@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "celestias_setting_screen",
+  "version": "${version}",
+  "name": "Celestia's Setting Screen",
+  "description": "A reusable sidebar settings screen for Minecraft mods, with vanilla sub-screen restyling and optional Sodium/Iris pages.",
+  "authors": [
+    "Celestia"
+  ],
+  "contact": {
+    "homepage": "https://github.com/EastCation/celestias-setting-screen",
+    "sources": "https://github.com/EastCation/celestias-setting-screen",
+    "issues": "https://github.com/EastCation/celestias-setting-screen/issues"
+  },
+  "license": "GPL-3.0",
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "cn.moerain.celestia.setting.fabric.CelestiaSettingScreenFabricClient"
+    ],
+    "modmenu": [
+      "cn.moerain.celestia.setting.fabric.CelestiaSettingScreenModMenu"
+    ]
+  },
+  "mixins": [
+    "celestias_setting_screen.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "architectury": ">=22.1.7",
+    "fabric-api": ">=0.166.2"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}

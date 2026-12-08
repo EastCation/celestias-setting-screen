@@ -1,0 +1,13 @@
+.gradle/
+build/
+out/
+run/
+fabric/run/
+neoforge/run/
+.idea/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/

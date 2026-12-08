@@ -1,0 +1,39 @@
+modLoader = "javafml"
+loaderVersion = "[2,)"
+issueTrackerURL = "https://github.com/EastCation/celestias-setting-screen/issues"
+license = "GNU GPL 3.0"
+
+[[mods]]
+modId = "celestias_setting_screen"
+version = "${version}"
+displayName = "Celestia's Setting Screen"
+authors = "Celestia"
+description = '''
+A reusable sidebar settings screen for Minecraft mods. It replaces the vanilla
+options screen, restyles vanilla sub-screens with an optional toggle, and can
+surface Sodium, Iris and other Sodium-based configuration pages natively.
+'''
+
+[[dependencies.celestias_setting_screen]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.celestias_setting_screen]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.3,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.celestias_setting_screen]]
+modId = "architectury"
+type = "required"
+versionRange = "[22.1.7,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[mixins]]
+config = "celestias_setting_screen.mixins.json"

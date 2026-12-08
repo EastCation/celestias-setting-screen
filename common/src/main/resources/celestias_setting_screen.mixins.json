@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "cn.moerain.celestia.setting.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "minVersion": "0.8",
+  "client": [
+    "ScreenShellMixin",
+    "OptionsSubScreenShellMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
