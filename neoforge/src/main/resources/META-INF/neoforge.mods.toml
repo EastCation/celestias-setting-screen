@@ -8,7 +8,7 @@ modId = "celestias_setting_screen"
 version = "${version}"
 displayName = "Celestia's Setting Screen"
 authors = "Celestia"
-logoFile = "assets/celestias_setting_screen/icon.png"
+iconFile = "assets/celestias_setting_screen/icon.png"
 description = '''
 A client-side settings library. It replaces the vanilla options screen with a
 reusable sidebar and exposes a small API that lets other mods register their own
