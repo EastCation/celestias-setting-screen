@@ -5,6 +5,7 @@ import cn.moerain.celestia.setting.api.SettingsCategory;
 import cn.moerain.celestia.setting.api.SettingsContent;
 import cn.moerain.celestia.setting.api.SettingsHost;
 import cn.moerain.celestia.setting.api.SettingsRegistry;
+import com.mojang.blaze3d.Blaze3D;
 import dev.architectury.platform.Platform;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
@@ -20,7 +21,6 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.Nullable;
 
-import java.awt.Desktop;
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
@@ -71,6 +71,23 @@ public final class CelestiaSettingsScreen extends Screen implements SettingsHost
     /** Opens the shell with the default title; used by config-screen factories. */
     public static Screen createScreen(@Nullable Screen parent) {
         return new CelestiaSettingsScreen(parent, Minecraft.getInstance().options);
+    }
+
+    /**
+     * Switches to a registered category by id. Used by the built-in mod browser
+     * to jump to a mod's own settings page. Returns {@code false} when the id is
+     * unknown.
+     */
+    public boolean openCategory(String id) {
+        for (SettingsCategory value : categories) {
+            if (value.id().equals(id)) {
+                category = value;
+                scroll = 0;
+                rebuildWidgets();
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
@@ -343,8 +360,8 @@ public final class CelestiaSettingsScreen extends Screen implements SettingsHost
 
     private static void openUrl(Minecraft minecraft, URI uri) {
         try {
-            Desktop.getDesktop().browse(uri);
-        } catch (Exception error) {
+            Blaze3D.openUri(uri);
+        } catch (RuntimeException error) {
             CelestiaSettingScreen.LOGGER.warn("Could not open {}", uri, error);
         }
     }
@@ -404,16 +421,17 @@ public final class CelestiaSettingsScreen extends Screen implements SettingsHost
             return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
         }
         int max = Math.max(0, contentHeight - viewportHeight());
-        if (max == 0) {
-            return false;
+        if (max > 0) {
+            int next = Math.clamp(scroll - (int) Math.signum(scrollY) * ROW, 0, max);
+            if (next != scroll) {
+                scroll = next;
+                rebuildWidgets();
+                return true;
+            }
         }
-        int next = Math.clamp(scroll - (int) Math.signum(scrollY) * ROW, 0, max);
-        if (next != scroll) {
-            scroll = next;
-            rebuildWidgets();
-            return true;
-        }
-        return false;
+        // Custom content (e.g. the built-in mod browser) may want the wheel for
+        // its own list once the page itself no longer has room to scroll.
+        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
     }
 
     @Override
