@@ -5,7 +5,11 @@
   "minVersion": "0.8",
   "client": [
     "ScreenShellMixin",
-    "OptionsSubScreenShellMixin"
+    "OptionsSubScreenShellMixin",
+    "CreateWorldShellMixin",
+    "LoadingScreenShellMixin",
+    "MinecraftWorldInfoMixin",
+    "ScreenWidgetAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
