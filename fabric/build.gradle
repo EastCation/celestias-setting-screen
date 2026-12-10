@@ -39,10 +39,26 @@ dependencies {
     shadowBundle project(path: ':common', configuration: 'transformProductionFabric')
 }
 
+// Compiles the minimal Mod Menu API stand-ins that ModMenuBridge defines in
+// its isolated class loader. They are packaged as resources, never on the
+// class path, so a real Mod Menu installation is not shadowed.
+def modmenuApiStub = tasks.register('compileModmenuStub', JavaCompile) {
+    source = fileTree('modmenu-stub') { include '**/*.java' }
+    classpath = sourceSets.main.compileClasspath
+    destinationDirectory = layout.buildDirectory.dir('generated/modmenu-api-stub')
+    options.release = 25
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-proc:none']
+}
+
 processResources {
     inputs.property 'version', project.version
     filesMatching('fabric.mod.json') {
         expand version: project.version
+    }
+    from(modmenuApiStub) {
+        include 'com/terraformersmc/modmenu/api/**'
+        into 'celestia/modmenu-stub'
     }
 }
 

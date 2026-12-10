@@ -17,6 +17,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.texture.MipmapStrategy;
 import net.minecraft.client.renderer.texture.TextureContents;
@@ -178,7 +179,8 @@ public final class FabricModList {
                 mods.add(new ModEntry(id, metadata.getName(),
                         metadata.getVersion().getFriendlyString(),
                         metadata.getDescription().replaceAll("\\s+", " ").trim(),
-                        authors, homepage, issues, library, parent, configCategory(id), icon));
+                        authors, homepage, issues, library, parent, configCategory(id),
+                        container, icon));
             }
             mods.sort(Comparator.comparing(ModEntry::name, String.CASE_INSENSITIVE_ORDER));
             entries = List.copyOf(mods);
@@ -329,6 +331,7 @@ public final class FabricModList {
                             @Nullable String issues, boolean library,
                             @Nullable String parent,
                             @Nullable String configCategory,
+                            ModContainer container,
                             @Nullable Path iconPath) {
     }
 
@@ -634,7 +637,8 @@ public final class FabricModList {
                     mod.homepage() != null, actions[1].contains(mouseX, mouseY));
             drawButton(graphics, font, actions[2],
                     Component.translatable("screen.celestias_setting_screen.mods.config"),
-                    mod.configCategory() != null, actions[2].contains(mouseX, mouseY));
+                    mod.configCategory() != null || ModMenuBridge.hasConfig(mod.container()),
+                    actions[2].contains(mouseX, mouseY));
         }
 
         private void drawButton(GuiGraphicsExtractor graphics, Font font, Rect rect,
@@ -734,11 +738,14 @@ public final class FabricModList {
         }
 
         private void openConfig(ModEntry mod) {
-            if (mod.configCategory() == null) {
+            if (mod.configCategory() != null
+                    && content.screen() instanceof CelestiaSettingsScreen shell) {
+                shell.openCategory(mod.configCategory());
                 return;
             }
-            if (content.screen() instanceof CelestiaSettingsScreen shell) {
-                shell.openCategory(mod.configCategory());
+            Screen screen = ModMenuBridge.createConfigScreen(mod.container(), content.screen());
+            if (screen != null) {
+                Minecraft.getInstance().gui.setScreen(screen);
             }
         }
 
